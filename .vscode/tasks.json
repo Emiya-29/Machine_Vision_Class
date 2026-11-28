@@ -30,6 +30,114 @@
             "dependsOn": []
         },
         {
+            "label": "run hole_count",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "chcp 65001 >nul && ${workspaceFolder}\\Hole_Count\\hole_count.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\Hole_Count",
+                "env": {
+                    "PATH": "D:\\opencv4.6\\opencv\\build\\x64\\mingw\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": [
+                {
+                    "type": "shell",
+                    "label": "build hole_count",
+                    "command": "C:\\mingw64\\bin\\g++.exe",
+                    "args": [
+                        "-g",
+                        "-std=c++17",
+                        "${workspaceFolder}\\Hole_Count\\hole_count.cpp",
+                        "-o",
+                        "${workspaceFolder}\\Hole_Count\\hole_count.exe",
+                        "-ID:\\opencv4.6\\opencv\\build\\include",
+                        "-LD:\\opencv4.6\\opencv\\build\\x64\\mingw\\lib",
+                        "-lopencv_world460"
+                    ],
+                    "group": "build",
+                    "problemMatcher": ["$gcc"]
+                }
+            ],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "run line_detect",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "chcp 65001 >nul && ${workspaceFolder}\\5_Linear_Line_Detection\\line_detect.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\5_Linear_Line_Detection",
+                "env": {
+                    "PATH": "D:\\opencv4.6\\opencv\\build\\x64\\mingw\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": [
+                {
+                    "type": "shell",
+                    "label": "build line_detect",
+                    "command": "C:\\mingw64\\bin\\g++.exe",
+                    "args": [
+                        "-g",
+                        "-std=c++17",
+                        "${workspaceFolder}\\5_Linear_Line_Detection\\line_detect.cpp",
+                        "-o",
+                        "${workspaceFolder}\\5_Linear_Line_Detection\\line_detect.exe",
+                        "-ID:\\opencv4.6\\opencv\\build\\include",
+                        "-LD:\\opencv4.6\\opencv\\build\\x64\\mingw\\lib",
+                        "-lopencv_world460"
+                    ],
+                    "group": "build",
+                    "problemMatcher": ["$gcc"]
+                }
+            ],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "run coin_count",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "chcp 65001 >nul && ${workspaceFolder}\\Coin_Count\\coin_count.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\Coin_Count",
+                "env": {
+                    "PATH": "D:\\opencv4.6\\opencv\\build\\x64\\mingw\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": [
+                {
+                    "type": "shell",
+                    "label": "build coin_count",
+                    "command": "C:\\mingw64\\bin\\g++.exe",
+                    "args": [
+                        "-g",
+                        "-std=c++17",
+                        "${workspaceFolder}\\Coin_Count\\coin_count.cpp",
+                        "-o",
+                        "${workspaceFolder}\\Coin_Count\\coin_count.exe",
+                        "-ID:\\opencv4.6\\opencv\\build\\include",
+                        "-LD:\\opencv4.6\\opencv\\build\\x64\\mingw\\lib",
+                        "-lopencv_world460"
+                    ],
+                    "group": "build",
+                    "problemMatcher": ["$gcc"]
+                }
+            ],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
             "label": "run clip_count",
             "type": "shell",
             "command": "cmd.exe",

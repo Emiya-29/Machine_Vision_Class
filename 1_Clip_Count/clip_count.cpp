@@ -1,6 +1,7 @@
 #include <opencv2/opencv.hpp>
 #include <iostream>
 #include <vector>
+#include <filesystem>
 
 using namespace cv;
 using namespace std;
@@ -67,6 +68,14 @@ int main()
 
     putText(result, "Count: " + to_string(count), Point(20, 40),
             FONT_HERSHEY_SIMPLEX, 1.2, Scalar(0, 0, 255), 3);
+
+    // 8. 保存结果到 result 文件夹(不存在则自动创建)
+    filesystem::create_directories("result");
+    imwrite("result/src.png", src);            // 原图
+    imwrite("result/binary.png", binary);      // 二值化图
+    imwrite("result/closed.png", closed);      // 闭运算图
+    imwrite("result/result.png", result);      // 计数标注结果
+    cout << "结果图片已保存到 result/ 文件夹" << endl;
 
     imshow("原图", src);
     imshow("二值化", binary);
