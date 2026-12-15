@@ -15,18 +15,15 @@
                 "-LD:\\opencv4.6\\opencv\\build\\x64\\mingw\\lib",
                 "-lopencv_world460"
             ],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
-            // 运行前把 OpenCV 的 DLL 目录加入 PATH，保证 exe 能找到 opencv_world460.dll
+            "group": "build",
             "options": {
                 "env": {
                     "PATH": "D:\\opencv4.6\\opencv\\build\\x64\\mingw\\bin;${env:PATH}"
                 }
             },
-            "problemMatcher": ["$gcc"],
-            // 编译成功后自动在集成终端运行
+            "problemMatcher": [
+                "$gcc"
+            ],
             "dependsOn": []
         },
         {
@@ -59,7 +56,9 @@
                         "-lopencv_world460"
                     ],
                     "group": "build",
-                    "problemMatcher": ["$gcc"]
+                    "problemMatcher": [
+                        "$gcc"
+                    ]
                 }
             ],
             "group": "test",
@@ -95,7 +94,9 @@
                         "-lopencv_world460"
                     ],
                     "group": "build",
-                    "problemMatcher": ["$gcc"]
+                    "problemMatcher": [
+                        "$gcc"
+                    ]
                 }
             ],
             "group": "test",
@@ -131,7 +132,9 @@
                         "-lopencv_world460"
                     ],
                     "group": "build",
-                    "problemMatcher": ["$gcc"]
+                    "problemMatcher": [
+                        "$gcc"
+                    ]
                 }
             ],
             "group": "test",
@@ -151,7 +154,47 @@
                     "PATH": "D:\\opencv4.6\\opencv\\build\\x64\\mingw\\bin;${env:PATH}"
                 }
             },
-            "dependsOn": ["build & run clip_count"],
+            "dependsOn": [
+                "build & run clip_count"
+            ],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "run find_hidden_info",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "chcp 65001 >nul && ${workspaceFolder}\\10_Find_Hidden_Information\\find_hidden_info.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\10_Find_Hidden_Information",
+                "env": {
+                    "PATH": "D:\\opencv4.6\\opencv\\build\\x64\\mingw\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": [
+                {
+                    "type": "shell",
+                    "label": "build find_hidden_info",
+                    "command": "C:\\mingw64\\bin\\g++.exe",
+                    "args": [
+                        "-g",
+                        "-std=c++17",
+                        "${workspaceFolder}\\10_Find_Hidden_Information\\find_hidden_info.cpp",
+                        "-o",
+                        "${workspaceFolder}\\10_Find_Hidden_Information\\find_hidden_info.exe",
+                        "-ID:\\opencv4.6\\opencv\\build\\include",
+                        "-LD:\\opencv4.6\\opencv\\build\\x64\\mingw\\lib",
+                        "-lopencv_world460"
+                    ],
+                    "group": "build",
+                    "problemMatcher": [
+                        "$gcc"
+                    ]
+                }
+            ],
             "group": "test",
             "problemMatcher": []
         }
